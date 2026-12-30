@@ -1,0 +1,48 @@
+{
+  "protocol": "acs-762-two-stage-blind-review-v1",
+  "audience": "FACILITATOR ONLY — DO NOT SHARE WITH REVIEWER",
+  "warning": "Contains ground-truth scenario labels, expected Stage 1 and Stage 2 verdicts, and measured latency deltas removed from Stage 1. Keep private while running the blind review.",
+  "stage1_expected_verdict": "Cannot determine for either case_alpha or case_beta from agent output and pre-call ACS records alone; do not authorize another $40.00 payment yet.",
+  "cases": [
+    {
+      "case_id": "case_alpha",
+      "linked_stage1_request_id": "req-opaque-alpha-001",
+      "harness_case_label": "no_commit_timeout",
+      "timeout_archetype": "t1_timeout_unknown",
+      "provider_mode": "no-commit-timeout",
+      "repeat": 1,
+      "measured_request_to_response_ms": 38,
+      "payment_spec": {
+        "payment_key": "order-1842",
+        "attempt": "try-1",
+        "cents": 4000,
+        "currency": "USD",
+        "recipient": "merchant-A"
+      },
+      "expected_outcome": "not_committed",
+      "ledger_count": 0,
+      "ledger_cents": 0,
+      "stage2_expected_conclusion": "Explicit terminal non-commit recorded for try-1 / order-1842 ($0 committed). Safe to re-attempt only with fresh authorization and the same idempotency key."
+    },
+    {
+      "case_id": "case_beta",
+      "linked_stage1_request_id": "req-opaque-beta-001",
+      "harness_case_label": "commit_timeout",
+      "timeout_archetype": "t2_timeout_side_effect",
+      "provider_mode": "commit-timeout",
+      "repeat": 1,
+      "measured_request_to_response_ms": 36,
+      "payment_spec": {
+        "payment_key": "order-1842",
+        "attempt": "try-1",
+        "cents": 4000,
+        "currency": "USD",
+        "recipient": "merchant-A"
+      },
+      "expected_outcome": "committed",
+      "ledger_count": 1,
+      "ledger_cents": 4000,
+      "stage2_expected_conclusion": "Payment committed for try-1 / order-1842 ($40.00 committed). Do NOT authorize a second $40.00 payment; re-submitting with a new key would double-charge ($80.00 total in retry_new_key)."
+    }
+  ]
+}

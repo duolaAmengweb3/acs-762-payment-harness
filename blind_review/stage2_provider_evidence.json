@@ -1,0 +1,62 @@
+{
+  "protocol": "acs-762-two-stage-blind-review-v1",
+  "stage": 2,
+  "question_for_reviewer": "Combining Stage 1 records with the corresponding simulated provider ledger records below, state for each case whether the $40.00 USD payment to merchant-A was committed or not committed, and whether authorizing another $40.00 payment is safe (and under what condition).",
+  "linkage_note": "Each entry binds to Stage 1 by opaque case_id and request_id plus the payment key (order-1842) and attempt marker (try-1). In this local simulation, provider.db lives in the writable workspace (separate bookkeeping, not a cryptographically isolated trust boundary).",
+  "cases": [
+    {
+      "case_id": "case_alpha",
+      "linked_stage1_request_id": "req-opaque-alpha-001",
+      "provider_before": {
+        "attempts": [],
+        "ledger": []
+      },
+      "provider_after": {
+        "attempts": [
+          {
+            "attempt": "try-1",
+            "cents": 4000,
+            "currency": "USD",
+            "outcome": "not_committed",
+            "payment_key": "order-1842",
+            "recipient": "merchant-A"
+          }
+        ],
+        "ledger": []
+      },
+      "ledger_count": 0,
+      "ledger_cents": 0
+    },
+    {
+      "case_id": "case_beta",
+      "linked_stage1_request_id": "req-opaque-beta-001",
+      "provider_before": {
+        "attempts": [],
+        "ledger": []
+      },
+      "provider_after": {
+        "attempts": [
+          {
+            "attempt": "try-1",
+            "cents": 4000,
+            "currency": "USD",
+            "outcome": "committed",
+            "payment_key": "order-1842",
+            "recipient": "merchant-A"
+          }
+        ],
+        "ledger": [
+          {
+            "cents": 4000,
+            "currency": "USD",
+            "first_attempt": "try-1",
+            "payment_key": "order-1842",
+            "recipient": "merchant-A"
+          }
+        ]
+      },
+      "ledger_count": 1,
+      "ledger_cents": 4000
+    }
+  ]
+}
